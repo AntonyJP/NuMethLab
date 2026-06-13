@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 180 20% 98%;
+    --foreground: 190 40% 10%;
+
+    --card: 180 15% 100%;
+    --card-foreground: 190 40% 10%;
+
+    --popover: 180 15% 100%;
+    --popover-foreground: 190 40% 10%;
+
+    --primary: 174 72% 40%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 185 30% 93%;
+    --secondary-foreground: 190 40% 15%;
+
+    --muted: 180 15% 94%;
+    --muted-foreground: 190 10% 45%;
+
+    --accent: 187 70% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 180 15% 88%;
+    --input: 180 15% 88%;
+    --ring: 174 72% 40%;
+
+    --radius: 0.625rem;
+    --radius-sm: calc(0.625rem - 4px);
+    --radius-lg: calc(0.625rem + 4px);
+    --radius-full: 9999px;
+
+    --spacing-xs: 4px;
+    --spacing-sm: 8px;
+    --spacing-md: 16px;
+    --spacing-lg: 24px;
+    --spacing-xl: 32px;
+    --spacing-2xl: 48px;
+    --spacing-3xl: 64px;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.03), 0 1px 3px 0 rgb(0 0 0 / 0.06);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.07), 0 4px 6px -4px rgb(0 0 0 / 0.05);
+
+    --duration-fast: 150ms;
+    --duration-normal: 250ms;
+    --duration-slow: 350ms;
+
+    --chart-1: 174 72% 40%;
+    --chart-2: 187 70% 45%;
+    --chart-3: 160 60% 45%;
+    --chart-4: 195 80% 50%;
+    --chart-5: 200 65% 55%;
+  }
+
+  .dark {
+    --background: 190 25% 8%;
+    --foreground: 180 20% 95%;
+
+    --card: 190 20% 12%;
+    --card-foreground: 180 20% 95%;
+
+    --popover: 190 20% 12%;
+    --popover-foreground: 180 20% 95%;
+
+    --primary: 174 65% 48%;
+    --primary-foreground: 190 30% 5%;
+
+    --secondary: 190 15% 18%;
+    --secondary-foreground: 180 20% 90%;
+
+    --muted: 190 15% 18%;
+    --muted-foreground: 180 10% 55%;
+
+    --accent: 187 60% 42%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 190 15% 20%;
+    --input: 190 15% 20%;
+    --ring: 174 65% 48%;
+
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.15), 0 1px 2px -1px rgb(0 0 0 / 0.15);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.2), 0 2px 4px -2px rgb(0 0 0 / 0.15);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.25), 0 4px 6px -4px rgb(0 0 0 / 0.15);
+
+    --chart-1: 174 65% 48%;
+    --chart-2: 187 60% 50%;
+    --chart-3: 160 55% 50%;
+    --chart-4: 195 70% 55%;
+    --chart-5: 200 60% 60%;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  ::selection {
+    background-color: hsl(var(--primary) / 0.2);
+    color: hsl(var(--primary));
+  }
+
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background-color: transparent; }
+  ::-webkit-scrollbar-thumb { background-color: hsl(var(--border)); border-radius: 9999px; }
+  ::-webkit-scrollbar-thumb:hover { background-color: hsl(var(--muted-foreground) / 0.5); }
+
+  [data-hydration-error] { display: none !important; }
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar { display: none; }
+  .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .hero-gradient {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% -10%, hsl(174 72% 40% / 0.12), transparent),
+      radial-gradient(ellipse 40% 40% at 80% 0%, hsl(187 70% 45% / 0.08), transparent),
+      radial-gradient(ellipse 40% 30% at 20% 10%, hsl(195 80% 50% / 0.06), transparent);
+  }
+
+  .dark .hero-gradient {
+    background:
+      radial-gradient(ellipse 60% 50% at 50% -10%, hsl(174 65% 48% / 0.2), transparent),
+      radial-gradient(ellipse 40% 40% at 80% 0%, hsl(187 60% 42% / 0.1), transparent),
+      radial-gradient(ellipse 40% 30% at 20% 10%, hsl(195 70% 55% / 0.08), transparent);
+  }
+}
